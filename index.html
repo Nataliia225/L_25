@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson_25 Type & Function</title>
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+     <header class="header">
+        <h1>To be or not to be: that is the question in JS</h1>
+    </header>
+
+  
+    <div id="output">
+       
+    <script>
+    const output = document.getElementById("output");
+
+    // === Завдання 1 ===
+    let money = prompt("Скільки у вас грошей в гаманці?");
+    let price = prompt("Яка ціна однієї шоколадки?");
+    money = Number(money);
+    price = Number(price);
+
+    let chocolates = Math.floor(money / price); // скільки шоколадок можна купити
+    let change = money % price; // залишок грошей
+    output.innerHTML += `<p>Ви можете купити <strong>${chocolates}</strong> шоколадок і у вас залишиться <strong>${change.toFixed(2)}</strong> грн здачі.</p>`;
+
+    // === Завдання 2 ===
+    let number = prompt("Введіть тризначне число:");
+    number = Number(number);
+
+    let digit1 = number % 10;                 // остання цифра
+    let digit2 = Math.floor((number % 100) / 10); // середня цифра
+    let digit3 = Math.floor(number / 100);        // перша цифра
+
+    let reversed = digit1 * 100 + digit2 * 10 + digit3;
+    output.innerHTML += `<p>Число ${number} задом наперед: <strong>${reversed}</strong></p>`;
+  </script>
+   <script src="./js/type_data.js"></script>
+</body>
+</html>
